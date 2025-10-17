@@ -1,0 +1,70 @@
+.horizontal-layout {
+    display: flex;
+    justify-content: center;
+    /* căn giữa ngang toàn bộ layout */
+    align-items: flex-start;
+    gap: 40px;
+    padding: 30px 20px;
+}
+
+#chart-container {
+    position: relative;
+    width: 1200px;
+    height: 800px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+#chart {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mũi tên resize */
+.resize-handle {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 0;
+    bottom: 0;
+    cursor: se-resize;
+    user-select: none;
+    font-size: 24px;
+    line-height: 28px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.resize-handle:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Panel thông tin bên phải */
+.info-panel {
+    flex: 1;
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.info-panel h2,
+.info-panel h3,
+.info-panel label,
+.info-panel select {
+    display: block;
+    margin-bottom: 15px;
+}

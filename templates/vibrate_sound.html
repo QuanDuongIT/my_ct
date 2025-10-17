@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Giả lập điện thoại rung (bằng âm thanh)</title>
+</head>
+
+<body>
+    <h2>Giả lập âm thanh rung mỗi 5 giây (3 lần)</h2>
+    <p>Trang sẽ phát âm thanh rung thay vì rung thật.</p>
+
+    <audio id="vibrate-sound" src="{{ url_for('static', filename='cell_phone.mp3') }}"></audio>
+
+    <script>
+        function runVibrateSound() {
+            let count = 0;
+            let max = 3;
+            let audio = document.getElementById("vibrate-sound");
+
+            let interval = setInterval(() => {
+                if (count >= max) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                audio.currentTime = 0;
+                audio.play();
+                console.log("Âm thanh rung " + (count + 1));
+                count++;
+            }, 50000);
+        }
+
+        window.onload = runVibrateSound;
+    </script>
+</body>
+
+</html>

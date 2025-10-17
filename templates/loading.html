@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đang tải dữ liệu {{ symbol }}</title>
+</head>
+
+<body>
+    <h2>Đang tải dữ liệu lịch sử cho {{ symbol }}</h2>
+    <progress id="csv-progress" value="0" max="100" style="width: 100%; height: 30px;"></progress>
+    <p id="progress-text">0%</p>
+
+    <script>
+        function fetchProgress() {
+            fetch("/progress")
+                .then(response => response.json())
+                .then(data => {
+                    const progress = data.progress || 0;
+                    document.getElementById("csv-progress").value = progress;
+                    document.getElementById("progress-text").innerText = progress + "%";
+
+                    if (progress < 100) {
+                        setTimeout(fetchProgress, 1000);  // tiếp tục fetch
+                    } else {
+                        location.href = "/chart?symbol={{ symbol }}";  // chuyển sang chart khi xong
+                    }
+                });
+        }
+
+        fetchProgress();
+    </script>
+</body>
+
+</html>

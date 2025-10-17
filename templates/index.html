@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chọn cặp giao dịch</title>
+</head>
+
+<body>
+    <h2>Chọn cặp giao dịch để xem biểu đồ</h2>
+    <form action="/chart" method="get">
+        <label for="symbol">Cặp giao dịch:</label>
+        <select name="symbol" id="symbol">
+            {% for s in symbols %}
+            <option value="{{ s }}" {% if s==default_symbol %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Xem biểu đồ</button>
+    </form>
+</body>
+
+</html>

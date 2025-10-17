@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Real-time BTC Price</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+    <h2>Real-time Crypto Price Chart</h2>
+    <label for="symbol-select">Chọn symbol:</label>
+    <select id="symbol-select">
+        {% for sym in symbols %}
+        <option value="{{ sym.lower() }}" {% if sym==symbol %}selected{% endif %}>
+            {{ sym }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <h3>Giá hiện tại: <span id="current-price">Đang tải...</span> USD</h3>
+
+    <div id="chart" style="width: 100%; height: 600px;"></div>
+
+    <!-- Script riêng đã tách -->
+    <script src="{{ url_for('static', filename='js/realtime_ws.js') }}"></script>
+</body>
+
+</html>

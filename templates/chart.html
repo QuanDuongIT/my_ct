@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Biểu đồ {{ symbol }}</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="horizontal-layout">
+        <div id="chart-container">
+            <div id="chart"></div>
+            <div class="resize-handle">↘️</div>
+        </div>
+
+        <div class="info-panel">
+            <h2>Biểu đồ nến {{ symbol }}</h2>
+
+            <label for="symbol-select">Chọn symbol:</label>
+            <select id="symbol-select">
+                {% for sym in symbols %}
+                <option value="{{ sym.lower() }}" {% if sym==symbol %}selected{% endif %}>
+                    {{ sym }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <h3>Giá hiện tại: <span id="current-price">Đang tải...</span> USD</h3>
+        </div>
+    </div>
+    <audio id="alert-sound" src="{{ url_for('static', filename='cell_phone.mp3') }}"></audio>
+
+    <!-- Biến symbol để dùng trong JS -->
+    <script>
+        const symbol = "{{ symbol }}";
+    </script>
+
+    <!-- JS chính -->
+    <script type="module" src="{{ url_for('static', filename='js/chart.js') }}"></script>
+</body>
+
+
+</html>
